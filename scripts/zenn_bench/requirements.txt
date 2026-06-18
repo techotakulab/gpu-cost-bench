@@ -1,0 +1,23 @@
+# 実測用の依存（専用 venv に隔離してインストールする）。
+#
+# ⚠️ 共有 ~/.local には入れない。他プロジェクトが tokenizers<0.16 等を pin していると、
+#    transformers/diffusers が要求する新しい tokenizers/huggingface_hub と同一 site-packages で
+#    衝突するため。専用 venv に隔離する。
+#
+# セットアップ手順:
+#   uv venv ~/zenn/.venv --python 3.12
+#   uv pip install --python ~/zenn/.venv/bin/python \
+#       --index-url https://download.pytorch.org/whl/cu124 torch==2.6.0
+#   uv pip install --python ~/zenn/.venv/bin/python -r scripts/zenn_bench/requirements.txt
+#   uv pip install --python ~/zenn/.venv/bin/python pytest    # テスト実行時のみ
+#
+# 実行/テストは必ず venv python で:
+#   ~/zenn/.venv/bin/python scripts/zenn_bench/run_sdxl_bench.py
+#   ~/zenn/.venv/bin/python -m pytest scripts/zenn_bench/ -v
+#
+# torch は CUDA版(cu124)を上記の専用 index で入れるため、このファイルには含めない。
+diffusers
+transformers
+accelerate
+safetensors
+bitsandbytes
